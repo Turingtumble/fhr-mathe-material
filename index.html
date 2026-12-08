@@ -40,6 +40,7 @@ nav.reg{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px s
 nav.reg .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px)}
 nav.reg a{flex:none;padding:8px 12px;border-radius:8px;color:var(--blue);text-decoration:none;font-weight:600;font-size:15px}
 .intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:26px}.intro-main p{font-size:18px;margin:0;max-width:62ch}.intro-main p.ent{font-size:16px}.kein{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:16px 20px;background:var(--soft)}.kein b{display:block;font-size:22px;color:var(--blue);margin-bottom:4px}.kein p{margin:0}.whyh{font-size:21px;color:var(--blue);margin:0 0 12px}
+.faden{margin:0 0 30px}.fl{font-size:17px;max-width:80ch;margin:0 0 14px}.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}.fbsp,.fwo{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--soft)}.fbsp .t{font-weight:700;color:var(--blue);font-size:18px}.fbsp .lf{margin:6px 0 10px;font-style:italic}.fbsp ol{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}.fbsp li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}.fbsp .k{background:var(--blue);color:var(--bg);border-radius:999px;font-weight:700;font-size:14px;padding:2px 10px;white-space:nowrap}.fbsp .ar{font-size:14px;color:var(--mut)}.nw{white-space:nowrap}.fwo a{color:var(--blue);font-weight:600}.fwo b{display:block;color:var(--blue);font-size:18px;margin-bottom:6px}.fwo ul{margin:0;padding-left:18px;display:grid;gap:6px}
 .why{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.why>div{grid-column:span 2}.why>div:nth-child(n+4){grid-column:span 3}.why div{background:var(--soft);border-radius:10px;padding:14px 18px;font-size:16px}.why b{display:block;font-size:18px;color:var(--blue);margin-bottom:2px}
 nav.reg a:hover,nav.reg a:focus-visible{background:var(--soft);outline:none}
 .seg{margin-left:auto;flex:none;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -122,7 +123,7 @@ h2{font-size:30px;line-height:1.15;margin:0 0 6px;color:var(--blue)}
 .notes li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 footer{color:var(--mut);font-size:15px}
 [hidden]{display:none!important}
-@media(max-width:860px){.why>div,.why>div:nth-child(n+4){grid-column:auto}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.docs,.calc,.neg,.checks,.notes,.why,.intro{grid-template-columns:1fr}}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}.why>div,.why>div:nth-child(n+4){grid-column:auto}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.docs,.calc,.neg,.checks,.notes,.why,.intro{grid-template-columns:1fr}}
 @media(max-width:760px){.route{grid-template-columns:1fr}.ar{transform:rotate(90deg);justify-self:center;line-height:1}}
 </style>
 </head>
@@ -152,11 +153,19 @@ footer{color:var(--mut);font-size:15px}
     <h2>Wozu dieses Material?</h2>
     <p>Es hilft dabei, einen eigenen kompetenzorientierten Prüfungsvorschlag zu schreiben, der die Vorgaben der Bezirksregierung erfüllt und fair prüft: eine berufliche Situation mit Rolle und Leitfrage, klare Daten, unabhängig lösbare Teilaufgaben und ein Erwartungshorizont mit klaren Kriterien und Teilleistungen. Er macht die Bewertung transparent und vergleichbar, sodass das Ergebnis nicht davon abhängt, wer korrigiert.</p>
     <h3 class="whyh" style="margin-top:18px">Wie die Beispiele entstanden sind</h3>
-    <p class="ent">Wer einer KI im Chat eine Prüfungsaufgabe abverlangt, bekommt einen einzigen Entwurf. Der klingt überzeugend, aber niemand hat geprüft, ob die Rechnungen stimmen und ob er alle Vorgaben erfüllt. Der Pool ist anders entstanden: Die KI hat in vielen Durchgängen selbstständig gearbeitet, wie ein Team mit Autor, Rechenprüfer und Gutachter. Sie hat jede Aufgabe gegen die offiziellen Vorgaben gelegt, jede Zahl per Programm nachgerechnet, und ein zweites, besonders gründliches Modell hat alles unabhängig gegengelesen. Die Entwicklung verlief iterativ: Jeder gefundene Fehler wurde korrigiert und danach erneut geprüft, über mehrere Runden, bis die Prüfung keine Beanstandungen mehr ergab. Diese Qualitätskontrolle steckt in den Beispielen schon drin.</p>
+    <p class="ent">Eine einzelne Anfrage an eine KI im Chat liefert einen einzigen Entwurf. Der klingt überzeugend, aber niemand hat geprüft, ob die Rechnungen stimmen und ob er alle Vorgaben erfüllt. Der Pool ist anders entstanden: Die KI hat in vielen Durchgängen selbstständig gearbeitet, wie ein Team mit Autor, Rechenprüfer und Gutachter. Sie hat jede Aufgabe gegen die offiziellen Vorgaben gelegt, jede Zahl per Programm nachgerechnet, und ein zweites, besonders gründliches Modell hat alles unabhängig gegengelesen. Die Entwicklung verlief iterativ: Jeder gefundene Fehler wurde korrigiert und danach erneut geprüft, über mehrere Runden, bis die Prüfung keine Beanstandungen mehr ergab. Diese Qualitätskontrolle steckt in den Beispielen schon drin.</p>
    </div>
    <div class="kein">
     <b>Der Pool als Anregung</b>
     <p>Die Beispielaufgaben zeigen, wie gute Aufgaben gebaut sind: Situation, Leitfrage, Daten, Teilaufgaben und Erwartungshorizont. Am besten trägt eine Situation aus dem eigenen Unterricht, die zur Klasse passt. Dafür liefert der Pool Ideen und Maßstäbe.</p>
+   </div>
+  </div>
+  <div class="faden" id="faden">
+   <h3 class="whyh">Die Idee: eine Geschichte als roter Faden</h3>
+   <p class="fl">Jede Aufgabe erzählt eine kleine Geschichte: Die Situation endet mit „Ihr Auftrag“, und jede Teilaufgabe sagt, wozu ihr Ergebnis gebraucht wird. So rechnen die Prüflinge nicht ins Leere, sondern auf eine Entscheidung hin. Ein ganzer Prüfungsvorschlag kann denselben Faden tragen: eine Leitfrage für die ganze Prüfung, ein gemeinsamer Rahmen und je Aufgabe ein Kapitel. Die Aufgaben bleiben trotzdem unabhängig voneinander lösbar.</p>
+   <div class="fgrid">
+    <div class="fbsp" id="fbsp"></div>
+    <div class="fwo"><b>Wo das im Material steht</b><ul id="fwo"></ul></div>
    </div>
   </div>
   <h3 class="whyh">Was sich dadurch verbessert</h3>
@@ -304,7 +313,28 @@ document.getElementById('checks').addEventListener('change',e=>{const c=e.target
 document.getElementById('preset').addEventListener('click',()=>{chk=[]; store.set('fhr_chk',chk); renderChecks();});
 
 /* --- Fassung --- */
-function setF(f){ F=f; store.set('fhr_f',f); fg='all'; fb='all'; document.querySelectorAll('nav .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f)); renderDocs(); renderFilters(); renderCards(); renderNeg(); }
+/* --- Roter Faden --- */
+const FADEN = {
+ T:{t:'Beispiel: Geschichte T1 · Eine neue Versandlinie geht in Betrieb', lf:'Kann die neue Versandlinie wie geplant in Betrieb gehen?', k:[
+  ['T-G1','Differenzialrechnung','Das Förderband wird geplant: Die Konstruktion legt das Profil des Steigförderers fest.'],
+  ['T-G5','Vektorrechnung','Die Ladezone bekommt ein Dach mit Solarmodulen; vor der Bestellung wird die Planung geprüft.'],
+  ['T-G8','Stochastik','Vor der Auslieferung: Die Qualitätsleitung entscheidet über eine zweite Prüfstation.']], hb:22, n:'T1 bis T4'},
+ S:{t:'Beispiel: Geschichte S1 · Ein Jahr im Familienzentrum Am Park', lf:'Wie plant das Familienzentrum seine Angebote so, dass sie Familien erreichen und sich tragen?', k:[
+  ['S-M1','Matrizen und LGS','Im Herbst: Die Mensa stellt ein Mittagessen zusammen, das die Ziele des Verpflegungskonzepts trifft.'],
+  ['S-S5','Stochastik','Im Winter: Die Physiotherapie-Praxis prüft, ob sie bei Terminausfällen zusätzliche Termine vergeben kann.'],
+  ['S-X1','Analysis','Im Sommer: Zum Sommerfest entscheidet der Förderverein, ob ein Zelt gemietet wird.']], hb:21, n:'S1 bis S4'}
+};
+function renderFaden(){
+ const d=FADEN[F];
+ document.getElementById('fbsp').innerHTML='<div class="t">'+esc(d.t)+'</div><div class="lf">Leitfrage der Prüfung: '+esc(d.lf)+'</div><ol>'+d.k.map((k,i)=>'<li><span class="k">Kapitel '+(i+1)+'</span><span>'+esc(k[2])+' <span class="ar">(<span class="nw">'+esc(k[0])+'</span>, '+esc(k[1])+')</span></span></li>').join('')+'</ol>';
+ document.getElementById('fwo').innerHTML=[
+  '<a href="'+pdf('Aufgabenpool_Aufgaben')+'#page=3" target="_blank" rel="noopener">Aufgabenpool, Seite 3 und 4</a>: „Roter Faden durch eine ganze Prüfung“ mit den Geschichten '+d.n+' und je einer „anderen Wendung“',
+  'Kopfzeile jeder Pool-Aufgabe: „Roter Faden“ nennt Geschichte und Kapitel; der Erwartungshorizont erklärt die Stelle',
+  '<a href="'+pdf('Einarbeitungshandbuch_Pruefungserstellung')+'#page='+d.hb+'" target="_blank" rel="noopener">Einarbeitungshandbuch, Abschnitt 5.2</a>: „Roter Faden durch die ganze Prüfung“',
+  '<a href="'+pdf('Vorlage_Pruefungsvorschlag')+'#page=3" target="_blank" rel="noopener">Vorlage, Seite 3</a>: Feld „Ausgangssituation“ für Leitfrage und Rahmen'
+ ].map(x=>'<li>'+x+'</li>').join('');
+}
+function setF(f){ F=f; store.set('fhr_f',f); fg='all'; fb='all'; document.querySelectorAll('nav .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f)); renderDocs(); renderFaden(); renderFilters(); renderCards(); renderNeg(); }
 document.querySelector('nav .seg').addEventListener('click',e=>{const b=e.target.closest('[data-f]'); if(b) setF(b.dataset.f);});
 setF(F); renderChecks();
 }
