@@ -39,7 +39,7 @@ h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 14px;text-wrap:b
 nav.reg{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.reg .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px)}
 nav.reg a{flex:none;padding:8px 12px;border-radius:8px;color:var(--blue);text-decoration:none;font-weight:600;font-size:15px}
-.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:stretch;margin-bottom:26px}.intro-main p{font-size:18px;margin:0;max-width:62ch}.kein{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:16px 20px;background:var(--soft)}.kein b{display:block;font-size:22px;color:var(--blue);margin-bottom:4px}.kein p{margin:0}.whyh{font-size:21px;color:var(--blue);margin:0 0 12px}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:26px}.intro-main p{font-size:18px;margin:0;max-width:62ch}.intro-main p.ent{font-size:16px}.kein{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:16px 20px;background:var(--soft)}.kein b{display:block;font-size:22px;color:var(--blue);margin-bottom:4px}.kein p{margin:0}.whyh{font-size:21px;color:var(--blue);margin:0 0 12px}
 .why{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.why>div{grid-column:span 2}.why>div:nth-child(n+4){grid-column:span 3}.why div{background:var(--soft);border-radius:10px;padding:14px 18px;font-size:16px}.why b{display:block;font-size:18px;color:var(--blue);margin-bottom:2px}
 nav.reg a:hover,nav.reg a:focus-visible{background:var(--soft);outline:none}
 .seg{margin-left:auto;flex:none;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -151,6 +151,8 @@ footer{color:var(--mut);font-size:15px}
    <div class="intro-main">
     <h2>Wozu dieses Material?</h2>
     <p>Es hilft dabei, einen eigenen kompetenzorientierten Prüfungsvorschlag zu schreiben, der die Vorgaben der Bezirksregierung erfüllt und fair prüft: eine berufliche Situation mit Rolle und Leitfrage, klare Daten, unabhängig lösbare Teilaufgaben und ein Erwartungshorizont, nach dem zwei Korrigierende zum selben Ergebnis kommen.</p>
+    <h3 class="whyh" style="margin-top:18px">Wie die Beispiele entstanden sind</h3>
+    <p class="ent">Wer einer KI im Chat eine Prüfungsaufgabe abverlangt, bekommt einen einzigen Entwurf. Der klingt überzeugend, aber niemand hat geprüft, ob die Rechnungen stimmen und ob er alle Vorgaben erfüllt. Der Pool ist anders entstanden: Die KI hat in vielen Durchgängen selbstständig gearbeitet, wie ein Team mit Autor, Rechenprüfer und Gutachter. Sie hat jede Aufgabe gegen die offiziellen Vorgaben gelegt, jede Zahl per Programm nachgerechnet, und ein zweites, besonders gründliches Modell hat alles unabhängig gegengelesen und Fehler gemeldet, bis keine mehr übrig waren. Diese Qualitätskontrolle steckt in den Beispielen schon drin.</p>
    </div>
    <div class="kein">
     <b>Der Pool als Anregung</b>
