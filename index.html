@@ -38,6 +38,7 @@ h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 14px;text-wrap:b
 nav.reg{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.reg .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px)}
 nav.reg a{flex:none;padding:8px 12px;border-radius:8px;color:var(--blue);text-decoration:none;font-weight:600;font-size:15px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.why div{background:var(--soft);border-radius:10px;padding:14px 18px;font-size:16px}.why b{display:block;font-size:18px;color:var(--blue);margin-bottom:2px}
 nav.reg a:hover,nav.reg a:focus-visible{background:var(--soft);outline:none}
 .seg{margin-left:auto;flex:none;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .seg button{font:inherit;font-size:15px;font-weight:600;border:0;background:none;color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;min-height:36px}
@@ -120,7 +121,7 @@ h2{font-size:30px;line-height:1.15;margin:0 0 6px;color:var(--blue)}
 .notes li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 footer{color:var(--mut);font-size:15px}
 [hidden]{display:none!important}
-@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.docs,.calc,.neg,.checks,.notes{grid-template-columns:1fr}}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.docs,.calc,.neg,.checks,.notes,.why{grid-template-columns:1fr}}
 @media(max-width:760px){.route{grid-template-columns:1fr}.ar{transform:rotate(90deg);justify-self:center;line-height:1}}
 </style>
 </head>
@@ -129,7 +130,7 @@ footer{color:var(--mut);font-size:15px}
  <div class="wrap">
   <p class="kicker">Mathematik · Fachhochschulreifeprüfung an Berufskollegs</p>
   <h1>Kompetenzorientierte FHR-Prüfungen in Mathematik erstellen</h1>
-  <p class="lead">Material für Kolleginnen und Kollegen in den Fachrichtungen Technik und Soziales: Kurzübersicht auf einer Seite, Kompaktfassung des Handbuchs, Aufgabenpool mit Erwartungshorizonten und Vorlage für den Prüfungsvorschlag, dazu ein Rechner für die Gewichtung.</p>
+  <p class="lead">Material für Kolleginnen und Kollegen in den Fachrichtungen Technik und Soziales: Kurzübersicht auf einer Seite, Kompaktfassung und ausführliches Handbuch, Aufgabenpool mit Erwartungshorizonten und Vorlage für den Prüfungsvorschlag, dazu ein Rechner für die Gewichtung.</p>
   <p class="stand">Stand 08.12.2026 · Handbuch, Pool und Vorlage v1.5</p>
   <div class="route">
    <a class="st" href="#dokumente"><b>1 Vorschlag erstellen</b>Kurzübersicht, Kompaktfassung, Pool, Vorlage</a>
@@ -143,12 +144,27 @@ footer{color:var(--mut);font-size:15px}
 
 <nav class="reg" aria-label="Abschnitte">
  <div class="wrap">
-  <a href="#dokumente">Dokumente</a><a href="#pool">Aufgabenpool</a><a href="#rechner">Gewichtung</a><a href="#stolpersteine">Stolpersteine</a><a href="#pruefpunkte">Prüfpunkte</a>
+  <a href="#warum">Warum so?</a><a href="#dokumente">Dokumente</a><a href="#pool">Aufgabenpool</a><a href="#rechner">Gewichtung</a><a href="#stolpersteine">Stolpersteine</a><a href="#pruefpunkte">Prüfpunkte</a>
   <div class="seg" role="group" aria-label="Fassung">
    <button type="button" data-f="T" aria-pressed="true">Technik</button><button type="button" data-f="S" aria-pressed="false">Soziales</button>
   </div>
  </div>
 </nav>
+
+<section class="band" id="warum">
+ <div class="wrap">
+  <h2>Warum so vorgehen?</h2>
+  <p class="sub">Was sich an der Qualität einer Prüfung verbessert, wenn die Aufgaben nach diesem Muster gebaut sind.</p>
+  <div class="why">
+   <div><b>Kompetenz statt Rechentechnik</b>Situation, Rolle und Leitfrage führen zu einem Urteil am Kriterium. So prüft die Aufgabe, was die Bildungspläne beschreiben.</div>
+   <div><b>Können statt Zufall</b>Klare Daten, Zahlen, die aufgehen, und Kontrollergebnisse: Wer an einer Stelle hängen bleibt, kann weiterarbeiten.</div>
+   <div><b>Nachprüfbare Bewertung</b>Ein Erwartungshorizont mit Teilleistungen führt zwei Korrigierende unabhängig zum selben Ergebnis.</div>
+   <div><b>Fehler vorher finden</b>Gegenlesen und Probelösung decken Rechenfehler und Mehrdeutigkeiten vor der Prüfung auf, nicht erst in ihr.</div>
+   <div><b>Weniger Nacharbeit</b>Ein vollständiger Vorschlag nach Checkliste erspart Rückfragen und Überarbeitung kurz vor der Frist.</div>
+   <div><b>Vielfalt statt Kopie</b>Eigene Situationen statt Pool-Aufgaben mit neuen Zahlen: Keine Aufgabe ist schon bekannt.</div>
+  </div>
+ </div>
+</section>
 
 <section class="band soft" id="dokumente">
  <div class="wrap">
@@ -239,7 +255,8 @@ const pdf = (kind) => 'pdf/FHR-Mathe-' + FN[F] + '_' + kind + '_v1.5.pdf';
 function renderDocs(){
  const D = [
   ['Kurzübersicht','Kürzeste Fassung · 1 Seite','Die FHR-Prüfung auf einer Seite: Eckdaten, Bereiche, Aufbau einer guten Aufgabe, fünf Etappen, Stolpersteine, Einreichung und Rückmeldung.','Für den ersten Überblick und zum Aushängen · Technik und Soziales',[['Kurzübersicht','pdf/FHR-Mathe_Kurzuebersicht_Pruefungserstellung_v1.0.pdf','0,1 MB']]],
-  ['Kompaktfassung des Einarbeitungshandbuchs','8 Seiten','Rahmen und Fristen, Aufbau einer kompetenzorientierten Aufgabe, Gewichtung, Checklisten für fünf Etappen, Stolpersteine, Rezepte für Zahlen ohne grafikfähigen Rechner, die 24 Prüfpunkte.','Für Lehrkräfte, die einen Vorschlag schreiben',[[FN[F],pdf('Kompaktfassung_Einarbeitungshandbuch').replace('_Kompaktfassung_Einarbeitungshandbuch_','_Kompaktfassung_Einarbeitungshandbuch_'),'0,4 MB']]],
+  ['Kompaktfassung des Einarbeitungshandbuchs',F==='T'?'8 Seiten':'7 Seiten','Rahmen, Aufbau einer kompetenzorientierten Aufgabe, Gewichtung, warum dieses Vorgehen die Qualität verbessert, Stolpersteine, Rezepte für Zahlen ohne grafikfähigen Rechner, die 24 Prüfpunkte.','Für Lehrkräfte, die einen Vorschlag schreiben',[[FN[F],pdf('Kompaktfassung_Einarbeitungshandbuch').replace('_Kompaktfassung_Einarbeitungshandbuch_','_Kompaktfassung_Einarbeitungshandbuch_'),'0,3 MB']]],
+  ['Einarbeitungshandbuch (ausführlich)',F==='T'?'29 Seiten':'27 Seiten','Die vollständige Fassung: Rechtsrahmen, Notenschlüssel und Hilfsmittel, vollständige Operatorenliste mit Musterformulierungen, jede Etappe mit Begründung, Ablauf und Checkliste, Stolpersteine mit Erklärung, Werkzeugkasten, Glossar, Prüfpunkte mit Mustern aus dem Pool.','Zum Nachschlagen',[[FN[F],pdf('Einarbeitungshandbuch_Pruefungserstellung'),'0,7 MB']]],
   ['Aufgabenpool',F==='T'?'35 Seiten':'34 Seiten','15 Beispielaufgaben mit Situation, Leitfrage, Daten, Abbildungen und Kontrollergebnissen, dazu Prüfungsgeschichten, die zeigen, wie drei Aufgaben zusammenpassen.','Unten auf dieser Seite auch einzeln durchsuchbar',[[FN[F],pdf('Aufgabenpool_Aufgaben'),F==='T'?'2,5 MB':'1,9 MB']]],
   ['Erwartungshorizonte',F==='T'?'69 Seiten':'65 Seiten','Ausgeführte Lösungen mit Teilleistungen, gleichwertigen Wegen, beiden Rundungswegen, Lösungsskizzen, Korrekturhinweisen und Unterrichtlichen Voraussetzungen.','Nur für Lehrkräfte',[[FN[F],pdf('Aufgabenpool_Erwartungshorizonte'),'1,3 MB']]],
   ['Vorlage für den Prüfungsvorschlag','8 Seiten','Der ganze Vorschlag in einer Datei: Deckblatt, Aufgabenseiten mit Punktetabelle, Anlagen, Unterrichtliche Voraussetzungen, Zuordnungsmatrix und Erwartungshorizont, mit grauen Platzhaltern.','Zum Ansehen als PDF',[[FN[F],pdf('Vorlage_Pruefungsvorschlag'),'0,1 MB']]]]; 
