@@ -84,7 +84,7 @@ h2{font-size:30px;line-height:1.15;margin:0 0 6px;color:var(--blue)}
 .afbl{font-size:13px;color:var(--mut)}
 .card .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
 .card .act a,.card .act label{font-size:14px;min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
-.card .act label input{width:18px;height:18px;accent-color:var(--blue)}
+.card .act label{white-space:nowrap}.card .act label input{width:18px;height:18px;accent-color:var(--blue)}
 .card.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
 .calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
@@ -161,7 +161,7 @@ footer{color:var(--mut);font-size:15px}
 <section class="band" id="pool">
  <div class="wrap">
   <h2>Aufgabenpool</h2>
-  <p class="sub">Je 15 Beispielaufgaben zu 35 Punkten. Positivbeispiele zur Anregung, keine Vorlagen zum Übernehmen. Filtern nach Fachrichtung und Bereich, Aufgabe und Erwartungshorizont direkt auf der richtigen Seite öffnen oder Aufgaben in den Gewichtungsrechner legen.</p>
+  <p class="sub">Je 15 Beispielaufgaben zu 35 Punkten. Positivbeispiele zur Anregung, keine Vorlagen zum Übernehmen. Filtern nach Fachrichtung und Bereich, Aufgabe und Erwartungshorizont direkt auf der richtigen Seite öffnen oder Aufgaben für den Gewichtungsrechner auswählen.</p>
   <div class="filters" id="fg"></div>
   <div class="filters" id="fb"></div>
   <p class="count" id="count"></p>
@@ -172,7 +172,7 @@ footer{color:var(--mut);font-size:15px}
 <section class="band soft" id="rechner">
  <div class="wrap">
   <h2>Gewichtung prüfen: liegt jeder Bereich bei 30 bis 40 %?</h2>
-  <p class="sub">Drei Aufgaben im Pool anhaken (Kästchen „Rechner“) oder ein Beispiel wählen. Bereichsübergreifende Teilaufgaben zählen wahlweise zur Hälfte oder ganz für den zweiten Bereich. Liegen beide Zählweisen im Korridor, ist die Gewichtung auf der sicheren Seite.</p>
+  <p class="sub">Drei Aufgaben im Pool anhaken (Kästchen „Für Gewichtung auswählen“) oder ein Beispiel wählen. Bereichsübergreifende Teilaufgaben zählen wahlweise zur Hälfte oder ganz für den zweiten Bereich. Liegen beide Zählweisen im Korridor, ist die Gewichtung auf der sicheren Seite.</p>
   <div class="calc">
    <div class="panel">
     <div class="presets" id="presets"></div>
@@ -270,7 +270,7 @@ function renderCards(){
     <p class="lf"><b>Ihr Auftrag:</b> ${esc(t.leit)}</p>
     <div class="afb" title="AFB I/II/III"><span style="width:${100*a[0]/s}%"></span><span style="width:${100*a[1]/s}%"></span><span style="width:${100*a[2]/s}%"></span></div>
     <div class="afbl">AFB I/II/III: ${a.join(' / ')} P · ${t.teile.length} Teilaufgaben${x?` · übergreifend: ${esc(x.l)}) ${esc(x.x[0])}`:''}</div>
-    <div class="act"><a href="${pdf('Aufgabenpool_Aufgaben')}#page=${t.pa}" target="_blank" rel="noopener">Aufgabe S. ${t.pa}</a><a href="${pdf('Aufgabenpool_Erwartungshorizonte')}#page=${t.pe}" target="_blank" rel="noopener">EWH S. ${t.pe}</a><label><input type="checkbox" data-id="${t.id}" ${on?'checked':''}> Rechner</label></div>
+    <div class="act"><a href="${pdf('Aufgabenpool_Aufgaben')}#page=${t.pa}" target="_blank" rel="noopener">Aufgabe S. ${t.pa}</a><a href="${pdf('Aufgabenpool_Erwartungshorizonte')}#page=${t.pe}" target="_blank" rel="noopener">EWH S. ${t.pe}</a><label><input type="checkbox" data-id="${t.id}" ${on?'checked':''}> Für Gewichtung auswählen</label></div>
    </div></article>`}).join('');
 }
 document.getElementById('fg').addEventListener('click',e=>{const b=e.target.closest('[data-g]'); if(!b) return; fg=b.dataset.g; renderFilters(); renderCards();});
@@ -284,7 +284,7 @@ function renderCalc(){
  const tasks = DATA[F].tasks, byId = Object.fromEntries(tasks.map(t=>[t.id,t]));
  document.getElementById('presets').innerHTML = DATA[F].kombi.map((k,i)=>`<button type="button" class="chip" data-k="${i}" title="${esc(k[2])}">${esc(k[0])}</button>`).join('');
  const ids = sel[F].filter(id=>byId[id]);
- document.getElementById('selist').innerHTML = ids.length ? ids.map(id=>`<li><span><b>${esc(id)}</b> ${esc(byId[id].titel)} <span class="mini">· ${esc(byId[id].b)}</span></span><button type="button" data-rm="${id}" aria-label="${esc(id)} entfernen">Entfernen</button></li>`).join('') : '<li class="empty">Noch keine Aufgabe gewählt. Ein Beispiel oben antippen oder im Pool „Rechner“ anhaken.</li>';
+ document.getElementById('selist').innerHTML = ids.length ? ids.map(id=>`<li><span><b>${esc(id)}</b> ${esc(byId[id].titel)} <span class="mini">· ${esc(byId[id].b)}</span></span><button type="button" data-rm="${id}" aria-label="${esc(id)} entfernen">Entfernen</button></li>`).join('') : '<li class="empty">Noch keine Aufgabe gewählt. Ein Beispiel oben antippen oder im Pool „Für Gewichtung auswählen“ anhaken.</li>';
  const acc = {}; let P=0, nT=0, afb=[0,0,0];
  ids.forEach(id=>{ const t=byId[id]; nT+=t.teile.length; const a=afbOf(t); afb=afb.map((v,i)=>v+a[i]);
   t.teile.forEach(te=>{ P+=te.P; const xp = te.x ? (zw==='halb'?te.x[1]:te.P) : 0; const own=mapB(t.b);
