@@ -133,7 +133,7 @@ footer{color:var(--mut);font-size:15px}
   <p class="kicker">Mathematik · Fachhochschulreifeprüfung an Berufskollegs</p>
   <h1>Kompetenzorientierte FHR-Prüfungen erstellen</h1>
   <p class="lead">Material für Kolleginnen und Kollegen in den Fachrichtungen Technik und Soziales: Kurzübersicht auf einer Seite, Kompaktfassung und ausführliches Handbuch, Aufgabenpool mit Erwartungshorizonten und Vorlage für den Prüfungsvorschlag.</p>
-  <p class="stand">Stand 08.12.2026 · Handbuch, Pool und Vorlage v1.5</p>
+  <p class="stand">Stand 08.12.2026 · Handbuch v1.6, Pool und Vorlage v1.5</p>
  </div>
 </header>
 
@@ -249,14 +249,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let F = store.get('fhr_f','T'); if(!DATA[F]) F='T';
 let fg = 'all', fb = 'all';
-const pdf = (kind) => 'pdf/FHR-Mathe-' + FN[F] + '_' + kind + '_v1.5.pdf';
+const pdf = (kind) => 'pdf/FHR-Mathe-' + FN[F] + '_' + kind + (kind==='Einarbeitungshandbuch_Pruefungserstellung'?'_v1.6':'_v1.5') + '.pdf';
 
 /* --- Dokumente --- */
 function renderDocs(){
  const D = [
   ['Kurzübersicht','Kürzeste Fassung · 1 Seite','Die FHR-Prüfung auf einer Seite: Eckdaten, Bereiche, Aufbau einer guten Aufgabe, warum so vorgehen, Stolpersteine, Einreichung und Rückmeldung.','Für den ersten Überblick und zum Aushängen · Technik und Soziales',[['Kurzübersicht','pdf/FHR-Mathe_Kurzuebersicht_Pruefungserstellung_v1.0.pdf','0,1 MB']]],
   ['Kompaktfassung des Einarbeitungshandbuchs',F==='T'?'8 Seiten':'7 Seiten','Rahmen, Aufbau einer kompetenzorientierten Aufgabe, Gewichtung, warum dieses Vorgehen die Qualität verbessert, Stolpersteine, Rezepte für Zahlen ohne grafikfähigen Rechner, die 24 Prüfpunkte.','Für Lehrkräfte, die einen Vorschlag schreiben',[[FN[F],pdf('Kompaktfassung_Einarbeitungshandbuch').replace('_Kompaktfassung_Einarbeitungshandbuch_','_Kompaktfassung_Einarbeitungshandbuch_'),'0,3 MB']]],
-  ['Einarbeitungshandbuch (ausführlich)',F==='T'?'29 Seiten':'27 Seiten','Die vollständige Fassung: Rechtsrahmen, Notenschlüssel und Hilfsmittel, vollständige Operatorenliste mit Musterformulierungen, jede Etappe mit Begründung, Ablauf und Checkliste, Stolpersteine mit Erklärung, Werkzeugkasten, Glossar, Prüfpunkte mit Mustern aus dem Pool.','Zum Nachschlagen',[[FN[F],pdf('Einarbeitungshandbuch_Pruefungserstellung'),'0,7 MB']]],
+  ['Einarbeitungshandbuch (ausführlich)',F==='T'?'24 Seiten':'22 Seiten','Die vollständige Fassung: Rechtsrahmen, Notenschlüssel und Hilfsmittel, vollständige Operatorenliste mit Musterformulierungen, der Weg zum Vorschlag als kurze Orientierung mit Checklisten, Stolpersteine mit Erklärung, Werkzeugkasten, Glossar, Prüfpunkte mit Mustern aus dem Pool.','Zum Nachschlagen',[[FN[F],pdf('Einarbeitungshandbuch_Pruefungserstellung'),'0,4 MB']]],
   ['Aufgabenpool',F==='T'?'35 Seiten':'34 Seiten','15 Beispielaufgaben mit Situation, Leitfrage, Daten, Abbildungen und Kontrollergebnissen, dazu Prüfungsgeschichten, die zeigen, wie drei Aufgaben zusammenpassen.','Unten auf dieser Seite auch einzeln durchsuchbar',[[FN[F],pdf('Aufgabenpool_Aufgaben'),F==='T'?'2,5 MB':'1,9 MB']]],
   ['Erwartungshorizonte',F==='T'?'69 Seiten':'65 Seiten','Ausgeführte Lösungen mit Teilleistungen, gleichwertigen Wegen, beiden Rundungswegen, Lösungsskizzen, Korrekturhinweisen und Unterrichtlichen Voraussetzungen.','Nur für Lehrkräfte',[[FN[F],pdf('Aufgabenpool_Erwartungshorizonte'),'1,3 MB']]],
   ['Vorlage für den Prüfungsvorschlag','8 Seiten','Der ganze Vorschlag in einer Datei: Deckblatt, Aufgabenseiten mit Punktetabelle, Anlagen, Unterrichtliche Voraussetzungen, Zuordnungsmatrix und Erwartungshorizont, mit grauen Platzhaltern.','Zum Ansehen als PDF',[[FN[F],pdf('Vorlage_Pruefungsvorschlag'),'0,1 MB']]]]; 
@@ -318,11 +318,11 @@ const FADEN = {
  T:{t:'Beispiel: Geschichte T1 · Eine neue Versandlinie geht in Betrieb', lf:'Kann die neue Versandlinie wie geplant in Betrieb gehen?', k:[
   ['T-G1','Differenzialrechnung','Das Förderband wird geplant: Die Konstruktion legt das Profil des Steigförderers fest.'],
   ['T-G5','Vektorrechnung','Die Ladezone bekommt ein Dach mit Solarmodulen; vor der Bestellung wird die Planung geprüft.'],
-  ['T-G8','Stochastik','Vor der Auslieferung: Die Qualitätsleitung entscheidet über eine zweite Prüfstation.']], hb:22, n:'T1 bis T4'},
+  ['T-G8','Stochastik','Vor der Auslieferung: Die Qualitätsleitung entscheidet über eine zweite Prüfstation.']], hb:18, n:'T1 bis T4'},
  S:{t:'Beispiel: Geschichte S1 · Ein Jahr im Familienzentrum Am Park', lf:'Wie plant das Familienzentrum seine Angebote so, dass sie Familien erreichen und sich tragen?', k:[
   ['S-M1','Matrizen und LGS','Im Herbst: Die Mensa stellt ein Mittagessen zusammen, das die Ziele des Verpflegungskonzepts trifft.'],
   ['S-S5','Stochastik','Im Winter: Die Physiotherapie-Praxis prüft, ob sie bei Terminausfällen zusätzliche Termine vergeben kann.'],
-  ['S-X1','Analysis','Im Sommer: Zum Sommerfest entscheidet der Förderverein, ob ein Zelt gemietet wird.']], hb:21, n:'S1 bis S4'}
+  ['S-X1','Analysis','Im Sommer: Zum Sommerfest entscheidet der Förderverein, ob ein Zelt gemietet wird.']], hb:17, n:'S1 bis S4'}
 };
 function renderFaden(){
  const d=FADEN[F];
