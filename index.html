@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FHR-Prüfungen Mathematik: Material</title>
-<meta name="claude:search" content="Interaktive Übersichtsseite zur Erstellung kompetenzorientierter FHR-Prüfungen in Mathematik an Berufskollegs: Kurzübersicht, Kompaktfassung des Handbuchs, filterbarer Aufgabenpool mit Vorschaubildern, Prüfung der Gewichtung, Stolpersteine zum Aufdecken und Prüfpunkte zum Abhaken. Fassungen Technik und Soziales, ruhiges Blau.">
+<meta name="claude:search" content="Interaktive Übersichtsseite zur Erstellung kompetenzorientierter FHR-Prüfungen in Mathematik an Berufskollegs: Kurzübersicht, Kompaktfassung des Handbuchs, filterbarer Aufgabenpool mit Vorschaubildern, Stolpersteine zum Aufdecken und Prüfpunkte zum Abhaken. Fassungen Technik und Soziales, ruhiges Blau.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 /* VOICE: sachlich, kollegial, wie eine gut sortierte Mappe für die Fachkonferenz
-   IDEA: Mappe mit Registern: Überblick, Dokumente, Aufgabenpool als Karteikasten, Rechner, Stolpersteine, Prüfpunkte
+   IDEA: Mappe mit Registern: Überblick, Dokumente, Aufgabenpool als Karteikasten, Stolpersteine, Prüfpunkte
    PICTURE: Weg vom Vorschlag zur Rückmeldung; Karteikarten mit Seitenvorschau
    COLOUR and TYPE: Dokumentblau #1f4e79, Weiß, Bereichsfarben; Source Sans 3
    LAYOUT: Kopfband, Registerleiste, Abschnitte untereinander */
@@ -35,9 +35,11 @@ h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 14px;text-wrap:b
 .st:hover,.st:focus-visible{background:rgba(255,255,255,.22);outline:none}
 .st.end{background:#fff;color:#1f4e79}
 .ar{align-self:center;font-size:28px;font-weight:700}
+.route2{margin-top:0}.route2 .st{border:1px solid var(--line);background:var(--soft);color:var(--ink)}.route2 .st b{color:var(--blue)}.route2 .st:hover,.route2 .st:focus-visible{background:color-mix(in srgb,var(--blue) 12%,var(--soft))}.route2 .st.end{background:var(--blue);color:var(--bg)}.route2 .st.end b{color:var(--bg)}.route2 .ar{color:var(--blue)}
 nav.reg{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.reg .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px)}
 nav.reg a{flex:none;padding:8px 12px;border-radius:8px;color:var(--blue);text-decoration:none;font-weight:600;font-size:15px}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:stretch;margin-bottom:26px}.intro-main p{font-size:18px;margin:0;max-width:62ch}.kein{border:2px solid var(--acc);border-radius:12px;padding:16px 20px;background:color-mix(in srgb,var(--acc) 7%,transparent)}.kein b{display:block;font-size:22px;color:var(--acc);margin-bottom:4px}.kein p{margin:0}.whyh{font-size:21px;color:var(--blue);margin:0 0 12px}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.why div{background:var(--soft);border-radius:10px;padding:14px 18px;font-size:16px}.why b{display:block;font-size:18px;color:var(--blue);margin-bottom:2px}
 nav.reg a:hover,nav.reg a:focus-visible{background:var(--soft);outline:none}
 .seg{margin-left:auto;flex:none;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -89,7 +91,6 @@ h2{font-size:30px;line-height:1.15;margin:0 0 6px;color:var(--blue)}
 .card.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
 .calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .selist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .selist li{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .selist button{font:inherit;border:0;background:none;color:var(--acc);cursor:pointer;min-height:36px;padding:0 6px}
@@ -121,7 +122,7 @@ h2{font-size:30px;line-height:1.15;margin:0 0 6px;color:var(--blue)}
 .notes li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 footer{color:var(--mut);font-size:15px}
 [hidden]{display:none!important}
-@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.docs,.calc,.neg,.checks,.notes,.why{grid-template-columns:1fr}}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.docs,.calc,.neg,.checks,.notes,.why,.intro{grid-template-columns:1fr}}
 @media(max-width:760px){.route{grid-template-columns:1fr}.ar{transform:rotate(90deg);justify-self:center;line-height:1}}
 </style>
 </head>
@@ -130,21 +131,14 @@ footer{color:var(--mut);font-size:15px}
  <div class="wrap">
   <p class="kicker">Mathematik · Fachhochschulreifeprüfung an Berufskollegs</p>
   <h1>Kompetenzorientierte FHR-Prüfungen in Mathematik erstellen</h1>
-  <p class="lead">Material für Kolleginnen und Kollegen in den Fachrichtungen Technik und Soziales: Kurzübersicht auf einer Seite, Kompaktfassung und ausführliches Handbuch, Aufgabenpool mit Erwartungshorizonten und Vorlage für den Prüfungsvorschlag. Die Gewichtung eigener Aufgabenkombinationen lässt sich direkt auf der Seite prüfen.</p>
+  <p class="lead">Material für Kolleginnen und Kollegen in den Fachrichtungen Technik und Soziales: Kurzübersicht auf einer Seite, Kompaktfassung und ausführliches Handbuch, Aufgabenpool mit Erwartungshorizonten und Vorlage für den Prüfungsvorschlag.</p>
   <p class="stand">Stand 08.12.2026 · Handbuch, Pool und Vorlage v1.5</p>
-  <div class="route">
-   <a class="st" href="#dokumente"><b>1 Vorschlag erstellen</b>Kurzübersicht, Handbuch, Pool, Vorlage</a>
-   <div class="ar" aria-hidden="true">→</div>
-   <a class="st" href="#pruefpunkte"><b>2 Vorschlag selbst prüfen</b>24 Prüfpunkte der Checkliste</a>
-   <div class="ar" aria-hidden="true">→</div>
-   <a class="st end" href="#pruefpunkte"><b>3 Rückmeldung</b>Genehmigung, Überarbeitung oder Wiedervorlage</a>
-  </div>
  </div>
 </header>
 
 <nav class="reg" aria-label="Abschnitte">
  <div class="wrap">
-  <a href="#warum">Warum so?</a><a href="#dokumente">Dokumente</a><a href="#pool">Aufgabenpool</a><a href="#rechner">Gewichtung</a><a href="#stolpersteine">Stolpersteine</a><a href="#pruefpunkte">Prüfpunkte</a>
+  <a href="#warum">Wozu?</a><a href="#dokumente">Dokumente</a><a href="#pool">Aufgabenpool</a><a href="#stolpersteine">Stolpersteine</a><a href="#pruefpunkte">Prüfpunkte</a>
   <div class="seg" role="group" aria-label="Fassung">
    <button type="button" data-f="T" aria-pressed="true">Technik</button><button type="button" data-f="S" aria-pressed="false">Soziales</button>
   </div>
@@ -153,15 +147,32 @@ footer{color:var(--mut);font-size:15px}
 
 <section class="band" id="warum">
  <div class="wrap">
-  <h2>Warum so vorgehen?</h2>
-  <p class="sub">Was sich an der Qualität einer Prüfung verbessert, wenn die Aufgaben nach diesem Muster gebaut sind.</p>
+  <div class="intro">
+   <div class="intro-main">
+    <h2>Wozu dieses Material?</h2>
+    <p>Es hilft dabei, einen eigenen kompetenzorientierten Prüfungsvorschlag zu schreiben, der die Vorgaben der Bezirksregierung erfüllt und fair prüft: eine berufliche Situation mit Rolle und Leitfrage, klare Daten, unabhängig lösbare Teilaufgaben und ein Erwartungshorizont, nach dem zwei Korrigierende zum selben Ergebnis kommen.</p>
+   </div>
+   <div class="kein">
+    <b>Kein Setzkasten</b>
+    <p>Der Aufgabenpool zeigt an Positivbeispielen, wie gute Aufgaben gebaut sind. Er ist Inspiration, keine Vorlage: Aufgaben zusammenstellen oder nur die Zahlen tauschen ergibt keinen eigenen Vorschlag. Die eigene Prüfung entsteht aus einer Situation aus dem eigenen Unterricht.</p>
+   </div>
+  </div>
+  <h3 class="whyh">Was sich dadurch verbessert</h3>
   <div class="why">
    <div><b>Kompetenz statt Rechentechnik</b>Situation, Rolle und Leitfrage führen zu einem Urteil am Kriterium. So prüft die Aufgabe, was die Bildungspläne beschreiben.</div>
    <div><b>Können statt Zufall</b>Klare Daten, Zahlen, die aufgehen, und Kontrollergebnisse: Wer an einer Stelle hängen bleibt, kann weiterarbeiten.</div>
    <div><b>Nachprüfbare Bewertung</b>Ein Erwartungshorizont mit Teilleistungen führt zwei Korrigierende unabhängig zum selben Ergebnis.</div>
    <div><b>Fehler vorher finden</b>Gegenlesen und Probelösung decken Rechenfehler und Mehrdeutigkeiten vor der Prüfung auf, nicht erst in ihr.</div>
    <div><b>Weniger Nacharbeit</b>Ein vollständiger Vorschlag nach Checkliste erspart Rückfragen und Überarbeitung kurz vor der Frist.</div>
-   <div><b>Vielfalt statt Kopie</b>Eigene Situationen statt Pool-Aufgaben mit neuen Zahlen: Keine Aufgabe ist schon bekannt.</div>
+   <div><b>Vielfalt statt Kopie</b>Eigene Situationen statt Pool-Aufgaben mit neuen Zahlen: Die Prüfungen bleiben vielfältig, keine Aufgabe ist schon bekannt.</div>
+  </div>
+  <h3 class="whyh" style="margin-top:26px">So läuft es</h3>
+  <div class="route route2">
+   <a class="st" href="#dokumente"><b>1 Vorschlag erstellen</b>Kurzübersicht, Handbuch, Pool, Vorlage</a>
+   <div class="ar" aria-hidden="true">→</div>
+   <a class="st" href="#pruefpunkte"><b>2 Vorschlag selbst prüfen</b>24 Prüfpunkte der Checkliste</a>
+   <div class="ar" aria-hidden="true">→</div>
+   <a class="st end" href="#pruefpunkte"><b>3 Rückmeldung</b>Genehmigung, Überarbeitung oder Wiedervorlage</a>
   </div>
  </div>
 </section>
@@ -177,31 +188,11 @@ footer{color:var(--mut);font-size:15px}
 <section class="band" id="pool">
  <div class="wrap">
   <h2>Aufgabenpool</h2>
-  <p class="sub">Je 15 Beispielaufgaben zu 35 Punkten. Positivbeispiele zur Anregung, keine Vorlagen zum Übernehmen. Filtern nach Fachrichtung und Bereich, Aufgabe und Erwartungshorizont direkt auf der richtigen Seite öffnen oder Aufgaben für den Gewichtungsrechner auswählen.</p>
+  <p class="sub">Je 15 Beispielaufgaben zu 35 Punkten: Positivbeispiele zur Anregung, kein Setzkasten. Filtern nach Fachrichtung und Bereich und Aufgabe oder Erwartungshorizont direkt auf der richtigen Seite öffnen.</p>
   <div class="filters" id="fg"></div>
   <div class="filters" id="fb"></div>
   <p class="count" id="count"></p>
   <div class="pool" id="cards"></div>
- </div>
-</section>
-
-<section class="band soft" id="rechner">
- <div class="wrap">
-  <h2>Gewichtung prüfen: liegt jeder Bereich bei 30 bis 40 %?</h2>
-  <p class="sub">Drei Aufgaben im Pool anhaken (Kästchen „Für Gewichtung auswählen“) oder ein Beispiel wählen. Bereichsübergreifende Teilaufgaben zählen wahlweise zur Hälfte oder ganz für den zweiten Bereich. Liegen beide Zählweisen im Korridor, ist die Gewichtung auf der sicheren Seite.</p>
-  <div class="calc">
-   <div class="panel">
-    <div class="presets" id="presets"></div>
-    <ul class="selist" id="selist"></ul>
-   </div>
-   <div class="panel">
-    <div class="seg" role="group" aria-label="Zählweise" style="margin:0 0 6px">
-     <button type="button" data-z="halb" aria-pressed="true">übergreifend zur Hälfte</button><button type="button" data-z="ganz" aria-pressed="false">ganz</button>
-    </div>
-    <div id="bars"></div>
-    <div id="verdict"></div>
-   </div>
-  </div>
  </div>
 </section>
 
@@ -247,14 +238,13 @@ const GRP = {G:'alle Technik-Klassen', M:'Metall', E:'Elektrotechnik'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let F = store.get('fhr_f','T'); if(!DATA[F]) F='T';
-let fg = 'all', fb = 'all', zw = 'halb';
-let sel = {T:store.get('fhr_sel_T',[]), S:store.get('fhr_sel_S',[])};
+let fg = 'all', fb = 'all';
 const pdf = (kind) => 'pdf/FHR-Mathe-' + FN[F] + '_' + kind + '_v1.5.pdf';
 
 /* --- Dokumente --- */
 function renderDocs(){
  const D = [
-  ['Kurzübersicht','Kürzeste Fassung · 1 Seite','Die FHR-Prüfung auf einer Seite: Eckdaten, Bereiche, Aufbau einer guten Aufgabe, fünf Etappen, Stolpersteine, Einreichung und Rückmeldung.','Für den ersten Überblick und zum Aushängen · Technik und Soziales',[['Kurzübersicht','pdf/FHR-Mathe_Kurzuebersicht_Pruefungserstellung_v1.0.pdf','0,1 MB']]],
+  ['Kurzübersicht','Kürzeste Fassung · 1 Seite','Die FHR-Prüfung auf einer Seite: Eckdaten, Bereiche, Aufbau einer guten Aufgabe, warum so vorgehen, Stolpersteine, Einreichung und Rückmeldung.','Für den ersten Überblick und zum Aushängen · Technik und Soziales',[['Kurzübersicht','pdf/FHR-Mathe_Kurzuebersicht_Pruefungserstellung_v1.0.pdf','0,1 MB']]],
   ['Kompaktfassung des Einarbeitungshandbuchs',F==='T'?'8 Seiten':'7 Seiten','Rahmen, Aufbau einer kompetenzorientierten Aufgabe, Gewichtung, warum dieses Vorgehen die Qualität verbessert, Stolpersteine, Rezepte für Zahlen ohne grafikfähigen Rechner, die 24 Prüfpunkte.','Für Lehrkräfte, die einen Vorschlag schreiben',[[FN[F],pdf('Kompaktfassung_Einarbeitungshandbuch').replace('_Kompaktfassung_Einarbeitungshandbuch_','_Kompaktfassung_Einarbeitungshandbuch_'),'0,3 MB']]],
   ['Einarbeitungshandbuch (ausführlich)',F==='T'?'29 Seiten':'27 Seiten','Die vollständige Fassung: Rechtsrahmen, Notenschlüssel und Hilfsmittel, vollständige Operatorenliste mit Musterformulierungen, jede Etappe mit Begründung, Ablauf und Checkliste, Stolpersteine mit Erklärung, Werkzeugkasten, Glossar, Prüfpunkte mit Mustern aus dem Pool.','Zum Nachschlagen',[[FN[F],pdf('Einarbeitungshandbuch_Pruefungserstellung'),'0,7 MB']]],
   ['Aufgabenpool',F==='T'?'35 Seiten':'34 Seiten','15 Beispielaufgaben mit Situation, Leitfrage, Daten, Abbildungen und Kontrollergebnissen, dazu Prüfungsgeschichten, die zeigen, wie drei Aufgaben zusammenpassen.','Unten auf dieser Seite auch einzeln durchsuchbar',[[FN[F],pdf('Aufgabenpool_Aufgaben'),F==='T'?'2,5 MB':'1,9 MB']]],
@@ -277,9 +267,9 @@ function renderCards(){
  const tasks = DATA[F].tasks.filter(t=>(fg==='all'||t.g===fg)&&(fb==='all'||t.b===fb));
  document.getElementById('count').textContent = tasks.length + (tasks.length===1?' Aufgabe':' Aufgaben');
  document.getElementById('cards').innerHTML = tasks.map(t=>{
-  const a=afbOf(t), s=a[0]+a[1]+a[2], on=sel[F].includes(t.id);
+  const a=afbOf(t), s=a[0]+a[1]+a[2];
   const x=t.teile.find(te=>te.x);
-  return `<article class="card${on?' sel':''}">
+  return `<article class="card">
    <a class="thumb" href="${pdf('Aufgabenpool_Aufgaben')}#page=${t.pa}" target="_blank" rel="noopener" aria-label="Aufgabe ${t.id} öffnen"><img src="img/${t.id}.jpg" alt="Erste Seite der Aufgabe ${esc(t.id)}" loading="lazy"></a>
    <div class="body">
     <div class="top"><span class="id">${esc(t.id)}</span><span class="pill" style="background:${COL[t.b]||'var(--c5)'}">${esc(t.b)}</span>${F==='T'?`<span class="grp">${GRP[t.g]}</span>`:''}</div>
@@ -287,44 +277,11 @@ function renderCards(){
     <p class="lf"><b>Ihr Auftrag:</b> ${esc(t.leit)}</p>
     <div class="afb" title="AFB I/II/III"><span style="width:${100*a[0]/s}%"></span><span style="width:${100*a[1]/s}%"></span><span style="width:${100*a[2]/s}%"></span></div>
     <div class="afbl">AFB I/II/III: ${a.join(' / ')} P · ${t.teile.length} Teilaufgaben${x?` · übergreifend: ${esc(x.l)}) ${esc(x.x[0])}`:''}</div>
-    <div class="act"><a href="${pdf('Aufgabenpool_Aufgaben')}#page=${t.pa}" target="_blank" rel="noopener">Aufgabe S. ${t.pa}</a><a href="${pdf('Aufgabenpool_Erwartungshorizonte')}#page=${t.pe}" target="_blank" rel="noopener">EWH S. ${t.pe}</a><label><input type="checkbox" data-id="${t.id}" ${on?'checked':''}> Für Gewichtung auswählen</label></div>
+    <div class="act"><a href="${pdf('Aufgabenpool_Aufgaben')}#page=${t.pa}" target="_blank" rel="noopener">Aufgabe S. ${t.pa}</a><a href="${pdf('Aufgabenpool_Erwartungshorizonte')}#page=${t.pe}" target="_blank" rel="noopener">EWH S. ${t.pe}</a></div>
    </div></article>`}).join('');
 }
 document.getElementById('fg').addEventListener('click',e=>{const b=e.target.closest('[data-g]'); if(!b) return; fg=b.dataset.g; renderFilters(); renderCards();});
 document.getElementById('fb').addEventListener('click',e=>{const b=e.target.closest('[data-b]'); if(!b) return; fb=b.dataset.b; renderFilters(); renderCards();});
-document.getElementById('cards').addEventListener('change',e=>{const c=e.target.closest('input[data-id]'); if(!c) return; toggleSel(c.dataset.id, c.checked);});
-function toggleSel(id,on){ const s=sel[F].filter(x=>x!==id); if(on){ s.push(id); while(s.length>4) s.shift(); } sel[F]=s; store.set('fhr_sel_'+F,s); renderCards(); renderCalc(); }
-
-/* --- Rechner --- */
-const mapB = b => F==='T' && b==='Lineare Gleichungssysteme' ? 'Vektorrechnung' : b;
-function renderCalc(){
- const tasks = DATA[F].tasks, byId = Object.fromEntries(tasks.map(t=>[t.id,t]));
- document.getElementById('presets').innerHTML = DATA[F].kombi.map((k,i)=>`<button type="button" class="chip" data-k="${i}" title="${esc(k[2])}">${esc(k[0])}</button>`).join('');
- const ids = sel[F].filter(id=>byId[id]);
- document.getElementById('selist').innerHTML = ids.length ? ids.map(id=>`<li><span><b>${esc(id)}</b> ${esc(byId[id].titel)} <span class="mini">· ${esc(byId[id].b)}</span></span><button type="button" data-rm="${id}" aria-label="${esc(id)} entfernen">Entfernen</button></li>`).join('') : '<li class="empty">Noch keine Aufgabe gewählt. Ein Beispiel oben antippen oder im Pool „Für Gewichtung auswählen“ anhaken.</li>';
- const acc = {}; let P=0, nT=0, afb=[0,0,0];
- ids.forEach(id=>{ const t=byId[id]; nT+=t.teile.length; const a=afbOf(t); afb=afb.map((v,i)=>v+a[i]);
-  t.teile.forEach(te=>{ P+=te.P; const xp = te.x ? (zw==='halb'?te.x[1]:te.P) : 0; const own=mapB(t.b);
-   acc[own]=(acc[own]||0)+te.P-xp; if(xp){const o=mapB(te.x[0]); acc[o]=(acc[o]||0)+xp;} }); });
- const order = F==='T' ? ['Differenzialrechnung','Vektorrechnung','Integralrechnung','Stochastik','Komplexe Zahlen'] : ['Analysis','Matrizen und LGS','Stochastik'];
- const keys = Object.keys(acc).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
- const fmt = v => (Math.round(v*10)/10).toString().replace('.',',');
- document.getElementById('bars').innerHTML = P ? keys.map(k=>{const p=100*acc[k]/P; return `<div class="row"><div class="lab"><span>${esc(k)}</span><b>${fmt(acc[k])} P · ${fmt(p)} %</b></div><div class="bar"><div class="zone"></div><div class="fill" style="width:${p}%;background:${COL[k]||'var(--c5)'}"></div></div></div>`}).join('') + `<p class="mini">Gestrichelt: Korridor 30 bis 40 %. Summe ${P} Punkte · ${nT} Teilaufgaben · AFB I/II/III ${afb.map(v=>Math.round(100*v/P)).join(' / ')} %</p>` : '';
- const v = document.getElementById('verdict');
- if(!P){ v.innerHTML=''; return; }
- const msgs=[]; let good=true;
- if(keys.length!==3){ good=false; msgs.push(keys.length<3 ? 'Es fehlen Bereiche: Ein Vorschlag braucht drei Inhaltsbereiche.' : 'Mehr als drei Bereiche: Prüfen, welcher Bereich für den eigenen Bildungsgang zählt.'); }
- keys.forEach(k=>{const p=100*acc[k]/P; if(p<30-1e-9||p>40+1e-9){good=false; msgs.push(`${k} liegt mit ${fmt(p)} % außerhalb des Korridors.`);}});
- if(nT>24){good=false; msgs.push(`${nT} Teilaufgaben: mehr als die empfohlenen 24.`);}
- if(!ids.some(id=>byId[id].teile.some(te=>te.x))){good=false; msgs.push('Keine bereichsübergreifende Teilaufgabe dabei.');}
- if(F==='T' && keys.includes('Komplexe Zahlen')) msgs.push('Komplexe Zahlen gehören in keinen der drei verbindlichen Bereiche (nur Elektrotechnik, Plan prüfen).');
- if(F==='T' && ids.some(id=>byId[id].b==='Lineare Gleichungssysteme')) msgs.push('LGS ist hier zur Vektorrechnung gezählt; das setzt einen Beschluss der Bildungsgangkonferenz voraus.');
- v.innerHTML = `<div class="verdict ${good?'good':'warn'}">${good?'Alle Bereiche liegen im Korridor (Zählweise: '+(zw==='halb'?'zur Hälfte':'ganz')+').':'Noch nicht ausgewogen.'}</div>` + (msgs.length?`<p class="mini">${msgs.map(esc).join('<br>')}</p>`:'');
-}
-document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('[data-k]'); if(!b) return; sel[F]=DATA[F].kombi[+b.dataset.k][1].slice(); store.set('fhr_sel_'+F,sel[F]); renderCards(); renderCalc();});
-document.getElementById('selist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]'); if(b) toggleSel(b.dataset.rm,false);});
-document.querySelector('#rechner .seg').addEventListener('click',e=>{const b=e.target.closest('[data-z]'); if(!b) return; zw=b.dataset.z; document.querySelectorAll('#rechner .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderCalc();});
-
 /* --- Stolpersteine --- */
 function renderNeg(){
  document.getElementById('neg').innerHTML = DATA[F].neg.map((n,i)=>`<article class="ncard"><h3>${esc(n[0])}</h3><div class="no">${esc(n[1])}</div><div hidden id="nb${i}"><p class="why"><b>Warum ein Problem:</b> ${esc(n[2])}</p><div class="yes"><b>So besser:</b> ${esc(n[3])}</div></div><button type="button" class="btn ghost" data-n="${i}" aria-expanded="false" aria-controls="nb${i}">So besser zeigen</button></article>`).join('');
@@ -346,7 +303,7 @@ document.getElementById('checks').addEventListener('change',e=>{const c=e.target
 document.getElementById('preset').addEventListener('click',()=>{chk=[]; store.set('fhr_chk',chk); renderChecks();});
 
 /* --- Fassung --- */
-function setF(f){ F=f; store.set('fhr_f',f); fg='all'; fb='all'; document.querySelectorAll('nav .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f)); renderDocs(); renderFilters(); renderCards(); renderCalc(); renderNeg(); }
+function setF(f){ F=f; store.set('fhr_f',f); fg='all'; fb='all'; document.querySelectorAll('nav .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f)); renderDocs(); renderFilters(); renderCards(); renderNeg(); }
 document.querySelector('nav .seg').addEventListener('click',e=>{const b=e.target.closest('[data-f]'); if(b) setF(b.dataset.f);});
 setF(F); renderChecks();
 }
