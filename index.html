@@ -39,7 +39,7 @@ h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 14px;text-wrap:b
 nav.reg{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.reg .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px)}
 nav.reg a{flex:none;padding:8px 12px;border-radius:8px;color:var(--blue);text-decoration:none;font-weight:600;font-size:15px}
-.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:stretch;margin-bottom:26px}.intro-main p{font-size:18px;margin:0;max-width:62ch}.kein{border:2px solid var(--acc);border-radius:12px;padding:16px 20px;background:color-mix(in srgb,var(--acc) 7%,transparent)}.kein b{display:block;font-size:22px;color:var(--acc);margin-bottom:4px}.kein p{margin:0}.whyh{font-size:21px;color:var(--blue);margin:0 0 12px}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:stretch;margin-bottom:26px}.intro-main p{font-size:18px;margin:0;max-width:62ch}.kein{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:16px 20px;background:var(--soft)}.kein b{display:block;font-size:22px;color:var(--blue);margin-bottom:4px}.kein p{margin:0}.whyh{font-size:21px;color:var(--blue);margin:0 0 12px}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.why div{background:var(--soft);border-radius:10px;padding:14px 18px;font-size:16px}.why b{display:block;font-size:18px;color:var(--blue);margin-bottom:2px}
 nav.reg a:hover,nav.reg a:focus-visible{background:var(--soft);outline:none}
 .seg{margin-left:auto;flex:none;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -153,8 +153,8 @@ footer{color:var(--mut);font-size:15px}
     <p>Es hilft dabei, einen eigenen kompetenzorientierten Prüfungsvorschlag zu schreiben, der die Vorgaben der Bezirksregierung erfüllt und fair prüft: eine berufliche Situation mit Rolle und Leitfrage, klare Daten, unabhängig lösbare Teilaufgaben und ein Erwartungshorizont, nach dem zwei Korrigierende zum selben Ergebnis kommen.</p>
    </div>
    <div class="kein">
-    <b>Kein Setzkasten</b>
-    <p>Der Aufgabenpool zeigt an Positivbeispielen, wie gute Aufgaben gebaut sind. Er ist Inspiration, keine Vorlage: Aufgaben zusammenstellen oder nur die Zahlen tauschen ergibt keinen eigenen Vorschlag. Die eigene Prüfung entsteht aus einer Situation aus dem eigenen Unterricht.</p>
+    <b>Der Pool als Anregung</b>
+    <p>Die Beispielaufgaben zeigen, wie gute Aufgaben gebaut sind: Situation, Leitfrage, Daten, Teilaufgaben und Erwartungshorizont. Am besten trägt eine Situation aus dem eigenen Unterricht, die zur Klasse passt. Dafür liefert der Pool Ideen und Maßstäbe.</p>
    </div>
   </div>
   <h3 class="whyh">Was sich dadurch verbessert</h3>
@@ -188,7 +188,7 @@ footer{color:var(--mut);font-size:15px}
 <section class="band" id="pool">
  <div class="wrap">
   <h2>Aufgabenpool</h2>
-  <p class="sub">Je 15 Beispielaufgaben zu 35 Punkten: Positivbeispiele zur Anregung, kein Setzkasten. Filtern nach Fachrichtung und Bereich und Aufgabe oder Erwartungshorizont direkt auf der richtigen Seite öffnen.</p>
+  <p class="sub">Je 15 Beispielaufgaben zu 35 Punkten: Positivbeispiele zur Anregung. Filtern nach Fachrichtung und Bereich und Aufgabe oder Erwartungshorizont direkt auf der richtigen Seite öffnen.</p>
   <div class="filters" id="fg"></div>
   <div class="filters" id="fb"></div>
   <p class="count" id="count"></p>
